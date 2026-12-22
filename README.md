@@ -1,6 +1,7 @@
 # RITU — India's Cycle-First Band (Concept Website)
 
 A personal web design concept exploring a calm, culturally rooted cycle-first wellness band designed for Indian girls and women.
+**Live Demo:** [View RITU Website](https://your-project-name.vercel.app)
 
 > **Disclaimer:** This is a creative front-end concept project created for learning and exploration—**not** a real commercial product, store, or medical device. Any waitlist sign-ups are saved only locally in your own browser (`localStorage`).
 
