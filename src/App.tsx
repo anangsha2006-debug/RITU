@@ -2,17 +2,27 @@ import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { HardwarePage } from './components/HardwarePage';
 import { HomePage } from './components/HomePage';
+import { MottoBanner } from './components/MottoBanner';
 import { Navbar } from './components/Navbar';
 import { AppView, EditionValue, STRAP_OPTIONS } from './data/rituData';
 import { LanguageProvider } from './i18n/LanguageContext';
 
-export default function App() {
-  const [currentView, setCurrentView] = useState<AppView>(() => {
-    if (typeof window !== 'undefined' && window.location.hash === '#hardware') {
-      return 'hardware';
-    }
+const HOME_HASHES = new Set(['home', 'top', 'features', 'compare', 'stages', 'wellness', 'early-access']);
+const HARDWARE_HASHES = new Set(['hardware', 'explosion-stage', 'straps', 'stealth-privacy']);
+
+function resolveViewFromHash(): AppView {
+  if (typeof window === 'undefined') {
     return 'home';
-  });
+  }
+  const hash = window.location.hash.replace('#', '');
+  if (HARDWARE_HASHES.has(hash)) {
+    return 'hardware';
+  }
+  return 'home';
+}
+
+export default function App() {
+  const [currentView, setCurrentView] = useState<AppView>(resolveViewFromHash);
   const [selectedEdition, setSelectedEdition] = useState<EditionValue>('RITU Pro (₹2,999)');
   const [selectedStrapId, setSelectedStrapId] = useState<string>(STRAP_OPTIONS[0].id);
 
@@ -41,9 +51,9 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'hardware' || hash === 'explosion-stage' || hash === 'straps' || hash === 'stealth-privacy') {
+      if (HARDWARE_HASHES.has(hash)) {
         setCurrentView('hardware');
-      } else if (hash === 'features' || hash === 'compare' || hash === 'stages' || hash === 'wellness' || hash === 'early-access') {
+      } else if (!hash || HOME_HASHES.has(hash)) {
         setCurrentView('home');
       }
     };
@@ -54,25 +64,29 @@ export default function App() {
   return (
     <LanguageProvider>
       <div id="top" className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
-        <Navbar currentView={currentView} onNavigate={handleNavigate} />
+        <MottoBanner />
 
-        {currentView === 'home' ? (
-          <HomePage
-            selectedEdition={selectedEdition}
-            onSelectEdition={setSelectedEdition}
-            selectedStrapId={selectedStrapId}
-            onSelectStrap={setSelectedStrapId}
-            onNavigate={handleNavigate}
-          />
-        ) : (
-          <HardwarePage
-            selectedStrapId={selectedStrapId}
-            onSelectStrap={setSelectedStrapId}
-            onNavigate={handleNavigate}
-          />
-        )}
+        <div className="ritu-page-reveal flex-1 flex flex-col">
+          <Navbar currentView={currentView} onNavigate={handleNavigate} />
 
-        <Footer onNavigate={handleNavigate} />
+          {currentView === 'home' ? (
+            <HomePage
+              selectedEdition={selectedEdition}
+              onSelectEdition={setSelectedEdition}
+              selectedStrapId={selectedStrapId}
+              onSelectStrap={setSelectedStrapId}
+              onNavigate={handleNavigate}
+            />
+          ) : (
+            <HardwarePage
+              selectedStrapId={selectedStrapId}
+              onSelectStrap={setSelectedStrapId}
+              onNavigate={handleNavigate}
+            />
+          )}
+
+          <Footer onNavigate={handleNavigate} />
+        </div>
       </div>
     </LanguageProvider>
   );

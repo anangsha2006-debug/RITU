@@ -254,6 +254,102 @@
   transform: translateX(120%);
 }
 
+@keyframes rituBannerReveal {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes rituLotusBloom {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rituMottoFade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rituRuleDraw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rituBannerSheen {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes rituPageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ritu-motto-banner {
+  animation: rituBannerReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ritu-title-lotus {
+  animation: rituLotusBloom 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.ritu-motto-brand {
+  animation: rituMottoFade 950ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
+.ritu-title-rule {
+  transform-origin: center;
+  animation: rituRuleDraw 850ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both;
+}
+
+.ritu-motto-text {
+  animation: rituMottoFade 1050ms cubic-bezier(0.16, 1, 0.3, 1) 760ms both;
+}
+
+.ritu-banner-sheen {
+  animation: rituBannerSheen 2200ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.ritu-page-reveal {
+  animation: rituPageReveal 1000ms cubic-bezier(0.16, 1, 0.3, 1) 1080ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -270,6 +366,15 @@
   .ritu-section-spotlight::before,
   .ritu-section-dark-spotlight::before {
     transition: none;
+  }
+  .ritu-motto-banner,
+  .ritu-title-lotus,
+  .ritu-motto-brand,
+  .ritu-title-rule,
+  .ritu-motto-text,
+  .ritu-banner-sheen,
+  .ritu-page-reveal {
+    animation: none;
   }
   .ritu-card-hover:hover,
   .ritu-btn-sheen:hover,
