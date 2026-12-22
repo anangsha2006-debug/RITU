@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose-gold: #C48463;
+  --color-lotus-pink: #D45B7A;
+  --color-light-primary: #59001B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #7A172F;
+  --color-light-on-primary-container: #FF8597;
+  --color-light-secondary: #875134;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEB692;
+  --color-light-on-secondary-container: #794529;
+  --color-light-tertiary: #580022;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #7A1437;
+  --color-light-on-tertiary-container: #FF83A0;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F7;
+  --color-light-on-background: #26181A;
+  --color-light-surface: #FFF8F7;
+  --color-light-surface-dim: #EED4D7;
+  --color-light-surface-bright: #FFF8F7;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF0F1;
+  --color-light-surface-container: #FFE9EB;
+  --color-light-surface-container-high: #FDE2E5;
+  --color-light-surface-container-highest: #F7DCDF;
+  --color-light-on-surface: #26181A;
+  --color-light-surface-variant: #FADBDD;
+  --color-light-on-surface-variant: #564243;
+  --color-light-outline: #897173;
+  --color-light-outline-variant: #DCC0C2;
+  --color-light-inverse-surface: #3D2C2F;
+  --color-light-inverse-on-surface: #FFECEE;
+  --color-light-inverse-primary: #FFB2BA;
+
+  --font-display: "Playfair Display", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", Georgia, serif;
+  --font-headline: "Playfair Display", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", Georgia, serif;
+  --font-title: "Raleway", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --font-body: "Raleway", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --font-label: "Raleway", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF8F7;
+    color: #26181A;
+  }
+
+  body {
+    font-family: "Raleway", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", system-ui, sans-serif;
+    background-color: #FFF8F7;
+    color: #26181A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #FEB692;
+    color: #794529;
+  }
+}
+
+.hw-layer {
+  will-change: transform, opacity;
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease-out;
+}
+
+/* RITU Luxury Hover Effects */
+.ritu-section-spotlight {
+  position: relative;
+  overflow: clip;
+}
+
+.ritu-section-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    560px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 91, 122, 0.11),
+    rgba(196, 132, 99, 0.08) 34%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.ritu-section-spotlight:hover::before {
+  opacity: 1;
+}
+
+.ritu-section-dark-spotlight {
+  position: relative;
+  overflow: clip;
+}
+
+.ritu-section-dark-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(254, 182, 146, 0.18),
+    rgba(212, 91, 122, 0.1) 36%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+.ritu-section-dark-spotlight:hover::before {
+  opacity: 1;
+}
+
+.ritu-kicker {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  padding-bottom: 4px;
+}
+
+.ritu-kicker::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: 100%;
+  background: linear-gradient(90deg, #C48463, #D45B7A, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group\/section:hover .ritu-kicker::after {
+  transform: scaleX(1);
+}
+
+.ritu-card-hover {
+  position: relative;
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease-out;
+  will-change: transform;
+}
+
+.ritu-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: #C48463;
+  box-shadow: 0 18px 36px -14px rgba(89, 0, 27, 0.16), 0 4px 12px -4px rgba(196, 132, 99, 0.18);
+}
+
+.ritu-icon-bloom {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease-out,
+    color 220ms ease-out;
+}
+
+.ritu-card-hover:hover .ritu-icon-bloom {
+  transform: scale(1.1) rotate(-3deg);
+  background-color: #59001B;
+  color: #FFFFFF;
+}
+
+.ritu-card-hover:hover .ritu-icon-tint {
+  transform: scale(1.12);
+  color: #D45B7A;
+}
+
+.ritu-icon-tint {
+  display: inline-flex;
+  width: fit-content;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease-out;
+}
+
+.ritu-media-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.ritu-media-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 247, 0.28) 48%,
+    rgba(254, 182, 146, 0.22) 54%,
+    transparent 76%
+  );
+  transform: translateX(-115%);
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.ritu-media-hover:hover::after {
+  transform: translateX(115%);
+}
+
+.ritu-media-img {
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.ritu-media-hover:hover .ritu-media-img {
+  transform: scale(1.035);
+}
+
+.ritu-btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease-out;
+}
+
+.ritu-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ritu-btn-sheen:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 22px -10px rgba(89, 0, 27, 0.45);
+}
+
+.ritu-btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hw-layer,
+  .ritu-card-hover,
+  .ritu-icon-bloom,
+  .ritu-icon-tint,
+  .ritu-media-img,
+  .ritu-media-hover::after,
+  .ritu-btn-sheen,
+  .ritu-btn-sheen::after,
+  .ritu-kicker::after,
+  .ritu-section-spotlight::before,
+  .ritu-section-dark-spotlight::before {
+    transition: none;
+  }
+  .ritu-card-hover:hover,
+  .ritu-btn-sheen:hover,
+  .ritu-media-hover:hover .ritu-media-img,
+  .ritu-card-hover:hover .ritu-icon-bloom,
+  .ritu-card-hover:hover .ritu-icon-tint {
+    transform: none;
+  }
+}

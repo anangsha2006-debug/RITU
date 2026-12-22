@@ -1,0 +1,6 @@
+{
+  "name": "RITU — India's Cycle-First Band",
+  "description": "India's cycle-first smart fitness band thoughtfully designed around your cycle, privacy, safety, and everyday life, featuring RITU Lite, RITU Pro, and an interactive 5-layer hardware cutaway.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
